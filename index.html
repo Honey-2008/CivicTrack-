@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CivicTrack helps communities report and track local civic issues.">
+  <title>CivicTrack | Community Problem Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CivicTrack</span></a>
+    <nav><a href="#dashboard">Dashboard</a><a href="#report">Report an issue</a><a href="#reports">Community reports</a></nav>
+    <span class="status-pill"><i></i> Community portal</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BETTER NEIGHBOURHOODS START HERE</p>
+        <h1>See a problem?<br><span>Help make it better.</span></h1>
+        <p class="hero-copy">Report local issues, follow their progress, and help your community become a better place to live.</p>
+        <a class="primary-link" href="#report">Report an issue <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div><div class="art-card card-one">💡 <b>Streetlight</b><small>Issue reported</small></div>
+        <div class="art-card card-two">🛣️ <b>Road repair</b><small>Being tracked</small></div>
+        <div class="art-center">🏘️</div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="stats-grid" aria-label="Report statistics">
+      <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>Total reports</p><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><div><p>Pending</p><strong id="pendingCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon violet">↻</span><div><p>In progress</p><strong id="progressCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Resolved</p><strong id="resolvedCount">0</strong></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section id="report" class="panel form-panel">
+        <div class="section-heading"><div><p class="eyebrow">MAKE A DIFFERENCE</p><h2>Report a community issue</h2></div><span class="heading-icon">✎</span></div>
+        <form id="issueForm">
+          <label for="title">Issue title <span>*</span></label>
+          <input id="title" name="title" maxlength="70" placeholder="e.g. Streetlight not working" required>
+          <div class="two-columns">
+            <div><label for="category">Category <span>*</span></label>
+              <select id="category" required>
+                <option value="">Choose category</option><option>Garbage</option><option>Road damage</option><option>Streetlight</option><option>Water leakage</option><option>Drainage</option><option>Other</option>
+              </select>
+            </div>
+            <div><label for="location">Area / location <span>*</span></label><input id="location" maxlength="90" placeholder="e.g. Near main bus stop" required></div>
+          </div>
+          <label for="description">Describe the problem <span>*</span></label>
+          <textarea id="description" rows="4" maxlength="500" placeholder="Explain what happened and where..." required></textarea>
+          <div class="form-footer"><small>Fields marked * are required.</small><button class="button" type="submit">Submit report <span>→</span></button></div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="panel how-panel">
+        <p class="eyebrow">HOW IT WORKS</p><h2>Small actions.<br>Better communities.</h2>
+        <div class="step"><span>1</span><div><b>Report</b><p>Share the issue and its location.</p></div></div>
+        <div class="step"><span>2</span><div><b>Track</b><p>Check the status of community reports.</p></div></div>
+        <div class="step"><span>3</span><div><b>Improve</b><p>Follow progress towards a cleaner, safer area.</p></div></div>
+        <div class="notice">ⓘ <p><b>Demo notice</b><br>Reports are stored only in this browser. This demo does not contact local authorities.</p></div>
+      </aside>
+    </div>
+
+    <section id="reports" class="panel reports-panel">
+      <div class="reports-header"><div><p class="eyebrow">YOUR COMMUNITY</p><h2>Community reports</h2><p class="muted">Browse and track issues submitted in this browser.</p></div>
+        <div class="filters"><input id="searchInput" type="search" placeholder="Search reports..." aria-label="Search reports"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+      </div>
+      <div id="reportList" class="report-list"></div>
+      <p id="emptyState" class="empty-state">No reports yet. Submit the first community issue above.</p>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CivicTrack</span></a><p>Built to encourage community participation. <span>Demo project · Not an official government service.</span></p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
